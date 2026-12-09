@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Lab</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #10172a;
+    color: #e8ecf5;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    padding: 32px 16px 8px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 2.6rem;
+    letter-spacing: 1px;
+  }
+  header h1 span { color: #f07ab5; }
+  header p { color: #a9b3cc; margin: 8px 0 0; }
+  .back {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    color: #a9b3cc;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  .back:hover { color: #ffffff; }
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .menu {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 24px 0;
+  }
+  .card {
+    background: #1b2440;
+    border: 2px solid #2c3a63;
+    border-radius: 14px;
+    padding: 20px;
+    width: 340px;
+    cursor: pointer;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: #f07ab5; }
+  .card h2 { margin: 0 0 6px; font-size: 1.3rem; }
+  .card p { margin: 0; color: #a9b3cc; font-size: 0.95rem; line-height: 1.4; }
+  .card .best { margin-top: 12px; color: #7fd6c2; font-weight: bold; }
+  .panel {
+    display: none;
+    background: #1b2440;
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .panel.show { display: block; }
+  .panel h2 { margin-top: 0; }
+  #reactBox {
+    height: 260px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    background: #2c3a63;
+    margin: 16px 0;
+    padding: 16px;
+  }
+  #reactBox.wait { background: #c0392b; }
+  #reactBox.go { background: #27ae60; }
+  .dots { display: flex; justify-content: center; gap: 8px; margin: 8px 0; }
+  .dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #2c3a63;
+  }
+  .dot.done { background: #7fd6c2; }
+  #stroopWord {
+    font-size: 3.4rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 24px 0;
+    min-height: 70px;
+  }
+  .colorBtns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .colorBtns button {
+    padding: 14px 0;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    cursor: pointer;
+  }
+  .colorBtns button:disabled { opacity: 0.4; cursor: default; }
+  .bar {
+    height: 10px;
+    background: #2c3a63;
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 8px 0 16px;
+  }
+  #stroopBar { height: 100%; width: 100%; background: #f07ab5; transition: width 0.1s linear; }
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    color: #a9b3cc;
+    margin: 8px 0;
+  }
+  .stats b { color: #ffffff; font-size: 1.3rem; display: block; }
+  .result {
+    background: #10172a;
+    border-left: 4px solid #f07ab5;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-top: 16px;
+    text-align: left;
+    line-height: 1.5;
+    display: none;
+  }
+  .result.show { display: block; }
+  .result h3 { margin: 0 0 6px; color: #f07ab5; }
+  .btn {
+    background: #f07ab5;
+    color: #10172a;
+    border: none;
+    border-radius: 999px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 6px;
+  }
+  .btn.ghost { background: transparent; color: #a9b3cc; border: 2px solid #2c3a63; }
+  .feedback { min-height: 24px; font-weight: bold; }
+  .good { color: #7fd6c2; }
+  .bad { color: #ff7b7b; }
+  footer { text-align: center; color: #6c7796; font-size: 0.85rem; padding: 24px; }
+  @media (max-width: 500px) {
+    .colorBtns { grid-template-columns: repeat(2, 1fr); }
+    #stroopWord { font-size: 2.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="back" href="scratch.html">&larr; Back to Jerusalem page</a>
+
+<header>
+  <h1>Brain <span>Lab</span></h1>
+  <p>Two quick tests based on real neuroscience experiments. How fast is your brain?</p>
+</header>
+
+<main>
+  <div class="menu" id="menu">
+    <div class="card" onclick="openTest('react')">
+      <h2>&#9889; Reaction Time</h2>
+      <p>Click the moment the box turns green. Five rounds. Your eyes, brain and hand all have to work together.</p>
+      <div class="best" id="bestReact">Best average: none yet</div>
+    </div>
+    <div class="card" onclick="openTest('stroop')">
+      <h2>&#127912; Stroop Test</h2>
+      <p>Pick the ink color, not the word. Your brain reads words so fast that it gets in the way.</p>
+      <div class="best" id="bestStroop">Best score: none yet</div>
+    </div>
+  </div>
+
+  <!-- Reaction time test -->
+  <section class="panel" id="reactPanel">
+    <h2>&#9889; Reaction Time</h2>
+    <div class="dots" id="reactDots"></div>
+    <div id="reactBox" onclick="reactClick()">Click here to start</div>
+    <div class="feedback" id="reactFeedback"></div>
+    <div class="result" id="reactResult"></div>
+    <button class="btn ghost" onclick="showMenu()">Back to tests</button>
+  </section>
+
+  <!-- Stroop test -->
+  <section class="panel" id="stroopPanel">
+    <h2>&#127912; Stroop Test</h2>
+    <p>Click the button that matches the <b>ink color</b> of the word. You have 30 seconds.</p>
+    <div class="bar"><div id="stroopBar"></div></div>
+    <div class="stats">
+      <div><b id="sCorrect">0</b>correct</div>
+      <div><b id="sWrong">0</b>mistakes</div>
+      <div><b id="sTime">30</b>seconds</div>
+    </div>
+    <div id="stroopWord">READY?</div>
+    <div class="colorBtns" id="colorBtns"></div>
+    <div class="feedback" id="stroopFeedback"></div>
+    <button class="btn" id="stroopStart" onclick="startStroop()">Start</button>
+    <div class="result" id="stroopResult"></div>
+    <button class="btn ghost" onclick="showMenu()">Back to tests</button>
+  </section>
+</main>
+
+<footer>Made by Ashlyn Powell &bull; Neuroscience major at BYU</footer>
+
+<script>
+  // ---------- Saving best scores ----------
+  function load(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
+  }
+  function save(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+  }
+  let best = { react: load("brainlab-react"), stroop: load("brainlab-stroop") };
+
+  function showBest() {
+    document.getElementById("bestReact").textContent =
+      best.react ? "Best average: " + best.react + " ms" : "Best average: none yet";
+    document.getElementById("bestStroop").textContent =
+      best.stroop !== null && best.stroop !== undefined ? "Best score: " + best.stroop + " points" : "Best score: none yet";
+  }
+
+  // ---------- Switching screens ----------
+  function openTest(name) {
+    document.getElementById("menu").style.display = "none";
+    document.getElementById(name + "Panel").classList.add("show");
+    if (name === "react") resetReact();
+    if (name === "stroop") resetStroop();
+  }
+  function showMenu() {
+    clearTimeout(reactTimer);
+    clearInterval(stroopTimer);
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("show"));
+    document.getElementById("menu").style.display = "flex";
+    showBest();
+  }
+
+  // ---------- Reaction time ----------
+  const ROUNDS = 5;
+  let reactState = "idle";
+  let reactTimer, goTime, times = [];
+  const box = document.getElementById("reactBox");
+
+  function drawDots() {
+    const dots = document.getElementById("reactDots");
+    dots.innerHTML = "";
+    for (let i = 0; i < ROUNDS; i++) {
+      const d = document.createElement("div");
+      d.className = "dot" + (i < times.length ? " done" : "");
+      dots.appendChild(d);
+    }
+  }
+
+  function resetReact() {
+    times = [];
+    reactState = "idle";
+    box.className = "";
+    box.textContent = "Click here to start";
+    document.getElementById("reactFeedback").textContent = "";
+    document.getElementById("reactResult").classList.remove("show");
+    drawDots();
+  }
+
+  function startRound() {
+    reactState = "waiting";
+    box.className = "wait";
+    box.textContent = "Wait for green...";
+    const delay = 1500 + Math.random() * 2500;
+    reactTimer = setTimeout(() => {
+      reactState = "go";
+      box.className = "go";
+      box.textContent = "CLICK!";
+      goTime = performance.now();
+    }, delay);
+  }
+
+  function reactClick() {
+    const fb = document.getElementById("reactFeedback");
+    if (reactState === "idle" || reactState === "between") {
+      fb.textContent = "";
+      startRound();
+    } else if (reactState === "waiting") {
+      clearTimeout(reactTimer);
+      reactState = "between";
+      box.className = "";
+      box.textContent = "Too soon! Click to try that round again.";
+      fb.innerHTML = '<span class="bad">Your brain guessed instead of reacting.</span>';
+    } else if (reactState === "go") {
+      const ms = Math.round(performance.now() - goTime);
+      times.push(ms);
+      drawDots();
+      fb.innerHTML = '<span class="good">' + ms + " ms</span>";
+      if (times.length < ROUNDS) {
+        reactState = "between";
+        box.className = "";
+        box.textContent = "Round " + (times.length + 1) + " of " + ROUNDS + ". Click when ready.";
+      } else {
+        finishReact();
+      }
+    } else if (reactState === "done") {
+      resetReact();
+    }
+  }
+
+  function finishReact() {
+    reactState = "done";
+    const avg = Math.round(times.reduce((a, b) => a + b, 0) / times.length);
+    const fastest = Math.min(...times);
+    box.className = "";
+    box.textContent = "Average: " + avg + " ms. Click to play again.";
+
+    let rating;
+    if (avg < 200) rating = "Lightning fast. That is faster than most people.";
+    else if (avg < 260) rating = "Right around the typical adult, which is about 250 ms.";
+    else if (avg < 330) rating = "A little slower than average. Being tired or distracted adds time.";
+    else rating = "Slow this time. Try again after you warm up.";
+
+    let isBest = false;
+    if (!best.react || avg < best.react) { best.react = avg; save("brainlab-react", avg); isBest = true; }
+
+    const r = document.getElementById("reactResult");
+    r.innerHTML =
+      "<h3>" + (isBest ? "New best! " : "") + "Average " + avg + " ms, fastest " + fastest + " ms</h3>" +
+      "<p>" + rating + "</p>" +
+      "<p><b>What happened in your brain:</b> light hit your retina, the signal traveled to the visual " +
+      "cortex at the back of your head, your motor cortex planned the click, and a message raced down " +
+      "nerves in your arm at up to about 270 miles per hour. Most of that time is spent inside the brain, " +
+      "not in the nerves.</p>";
+    r.classList.add("show");
+  }
+
+  // ---------- Stroop test ----------
+  const COLORS = [
+    { name: "RED", hex: "#ff5a5f" },
+    { name: "BLUE", hex: "#4a90ff" },
+    { name: "GREEN", hex: "#2ecc71" },
+    { name: "YELLOW", hex: "#f4d03f" }
+  ];
+  const GAME_TIME = 30;
+  let stroopTimer, timeLeft, correct, wrong, currentInk, shownAt, answerTimes;
+
+  // build the color buttons
+  const btnBox = document.getElementById("colorBtns");
+  COLORS.forEach(c => {
+    const b = document.createElement("button");
+    b.textContent = c.name;
+    b.style.background = c.hex;
+    if (c.name === "YELLOW") b.style.color = "#10172a";
+    b.onclick = () => answer(c.name);
+    btnBox.appendChild(b);
+  });
+
+  function setButtons(on) {
+    btnBox.querySelectorAll("button").forEach(b => b.disabled = !on);
+  }
+
+  function resetStroop() {
+    clearInterval(stroopTimer);
+    correct = 0; wrong = 0; timeLeft = GAME_TIME; answerTimes = [];
+    updateStroopStats();
+    document.getElementById("stroopWord").textContent = "READY?";
+    document.getElementById("stroopWord").style.color = "#e8ecf5";
+    document.getElementById("stroopFeedback").textContent = "";
+    document.getElementById("stroopResult").classList.remove("show");
+    document.getElementById("stroopStart").style.display = "inline-block";
+    document.getElementById("stroopBar").style.width = "100%";
+    setButtons(false);
+  }
+
+  function updateStroopStats() {
+    document.getElementById("sCorrect").textContent = correct;
+    document.getElementById("sWrong").textContent = wrong;
+    document.getElementById("sTime").textContent = Math.ceil(timeLeft);
+  }
+
+  function nextWord() {
+    const word = COLORS[Math.floor(Math.random() * COLORS.length)];
+    let ink;
+    // most words use a different ink color so the brain has to fight the urge to read
+    do { ink = COLORS[Math.floor(Math.random() * COLORS.length)]; }
+    while (ink.name === word.name && Math.random() < 0.8);
+    currentInk = ink.name;
+    const el = document.getElementById("stroopWord");
+    el.textContent = word.name;
+    el.style.color = ink.hex;
+    shownAt = performance.now();
+  }
+
+  function startStroop() {
+    resetStroop();
+    document.getElementById("stroopStart").style.display = "none";
+    setButtons(true);
+    nextWord();
+    const started = performance.now();
+    stroopTimer = setInterval(() => {
+      timeLeft = GAME_TIME - (performance.now() - started) / 1000;
+      if (timeLeft <= 0) { timeLeft = 0; finishStroop(); }
+      document.getElementById("stroopBar").style.width = (timeLeft / GAME_TIME * 100) + "%";
+      updateStroopStats();
+    }, 100);
+  }
+
+  function answer(name) {
+    const fb = document.getElementById("stroopFeedback");
+    if (name === currentInk) {
+      correct++;
+      answerTimes.push(performance.now() - shownAt);
+      fb.innerHTML = '<span class="good">Correct</span>';
+    } else {
+      wrong++;
+      fb.innerHTML = '<span class="bad">That was the word, not the ink</span>';
+    }
+    updateStroopStats();
+    nextWord();
+  }
+
+  function finishStroop() {
+    clearInterval(stroopTimer);
+    setButtons(false);
+    const score = Math.max(0, correct * 10 - wrong * 5);
+    const avg = answerTimes.length
+      ? Math.round(answerTimes.reduce((a, b) => a + b, 0) / answerTimes.length) : 0;
+    document.getElementById("stroopWord").textContent = "TIME!";
+    document.getElementById("stroopWord").style.color = "#e8ecf5";
+    document.getElementById("stroopStart").textContent = "Play again";
+    document.getElementById("stroopStart").style.display = "inline-block";
+
+    let isBest = false;
+    if (best.stroop === null || best.stroop === undefined || score > best.stroop) {
+      best.stroop = score; save("brainlab-stroop", score); isBest = true;
+    }
+
+    const r = document.getElementById("stroopResult");
+    r.innerHTML =
+      "<h3>" + (isBest ? "New best! " : "") + "Score: " + score + " points</h3>" +
+      "<p>" + correct + " correct, " + wrong + " mistakes" +
+      (avg ? ", about " + avg + " ms per correct answer." : ".") +
+      " Each correct answer is worth 10 points and each mistake takes away 5.</p>" +
+      "<p><b>Why this is hard:</b> this is the Stroop effect, first studied by John Ridley Stroop in 1935. " +
+      "Reading is so automatic that your brain processes the word before you can stop it. A part of the " +
+      "brain called the anterior cingulate cortex has to step in and block the wrong answer, and that " +
+      "extra step costs time.</p>";
+    r.classList.add("show");
+  }
+
+  showBest();
+</script>
+</body>
+</html>

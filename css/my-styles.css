@@ -1,0 +1,58 @@
+/* My custom styles. This file is linked after the theme, so these rules win. */
+
+/* Change the theme color from orange to my dark and light blue */
+.bg-primary {
+    background-color: #12355b !important;
+}
+
+.text-primary {
+    color: #2a6db0 !important;
+}
+
+a {
+    color: #2a6db0;
+}
+
+a:hover {
+    color: #12355b;
+}
+
+/* Sidebar links */
+#sideNav .navbar-nav .nav-item .nav-link {
+    color: #b9dcf7;
+}
+
+#sideNav .navbar-nav .nav-item .nav-link:hover,
+#sideNav .navbar-nav .nav-item .nav-link.active {
+    color: #ffffff;
+}
+
+/* Light blue ring around my headshot */
+#sideNav .img-profile {
+    border: 0.5rem solid #b9dcf7;
+}
+
+/* Social icon circles */
+.social-icons .social-icon {
+    background-color: #12355b;
+}
+
+.social-icons .social-icon:hover {
+    background-color: #2a6db0;
+}
+
+/* Section headings in dark blue */
+.resume-section h1,
+.resume-section h2,
+.resume-section h3 {
+    color: #12355b;
+}
+
+/* Wedding photos in the Event Work section */
+.event-photo {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(18, 53, 91, 0.2);
+}
