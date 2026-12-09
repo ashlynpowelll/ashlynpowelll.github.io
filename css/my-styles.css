@@ -5,20 +5,12 @@
     background-color: #b9dcf7;
 }
 
-/* My social icons. An ID beats the theme class, so my colors win. */
+/* My LinkedIn icon. An ID beats the theme class, so my colors win. */
 #linkedin-icon {
     background-color: #12355b;
 }
 
 #linkedin-icon:hover {
-    background-color: #2a6db0;
-}
-
-#github-icon {
-    background-color: #12355b;
-}
-
-#github-icon:hover {
     background-color: #2a6db0;
 }
 
