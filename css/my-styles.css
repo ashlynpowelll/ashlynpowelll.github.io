@@ -5,27 +5,38 @@
     background-color: #b9dcf7;
 }
 
-/* Sidebar links in dark blue, brighter blue on hover */
-#sideNav .nav-link {
-    color: #12355b;
+/* My social icons. An ID beats the theme class, so my colors win. */
+#linkedin-icon {
+    background-color: #12355b;
 }
 
-#sideNav .nav-link:hover {
-    color: #2a6db0;
+#linkedin-icon:hover {
+    background-color: #2a6db0;
 }
 
-/* White border around my headshot */
-#sideNav .navbar-brand .img-profile {
-    border: 8px solid #ffffff;
+#github-icon {
+    background-color: #12355b;
 }
 
-/* My last name and the dates in a brighter blue */
+#github-icon:hover {
+    background-color: #2a6db0;
+}
+
+/* The dates next to each job and school in a brighter blue */
 .text-blue {
     color: #2a6db0;
 }
 
 /* Headings in dark blue */
-h1, h2, h3 {
+h1 {
+    color: #12355b;
+}
+
+h2 {
+    color: #12355b;
+}
+
+h3 {
     color: #12355b;
 }
 
@@ -36,15 +47,6 @@ a {
 
 a:hover {
     color: #12355b;
-}
-
-/* Social icon circles */
-.social-icons .social-icon {
-    background-color: #12355b;
-}
-
-.social-icons .social-icon:hover {
-    background-color: #2a6db0;
 }
 
 /* Wedding photos in the Event Work section.
