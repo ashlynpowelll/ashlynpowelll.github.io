@@ -1,35 +1,41 @@
 /* My custom styles. This file is linked after the theme, so these rules win. */
 
-/* Change the theme color from orange to my dark and light blue */
-.bg-primary {
-    background-color: #12355b !important;
+/* Sidebar background in light blue */
+#sideNav {
+    background-color: #b9dcf7;
 }
 
-.text-primary {
-    color: #2a6db0 !important;
+/* Sidebar links in dark blue, brighter blue on hover */
+#sideNav .nav-link {
+    color: #12355b;
 }
 
+#sideNav .nav-link:hover {
+    color: #2a6db0;
+}
+
+/* White border around my headshot */
+#sideNav .navbar-brand .img-profile {
+    border: 8px solid #ffffff;
+}
+
+/* My last name and the dates in a brighter blue */
+.text-blue {
+    color: #2a6db0;
+}
+
+/* Headings in dark blue */
+h1, h2, h3 {
+    color: #12355b;
+}
+
+/* Links */
 a {
     color: #2a6db0;
 }
 
 a:hover {
     color: #12355b;
-}
-
-/* Sidebar links */
-#sideNav .navbar-nav .nav-item .nav-link {
-    color: #b9dcf7;
-}
-
-#sideNav .navbar-nav .nav-item .nav-link:hover,
-#sideNav .navbar-nav .nav-item .nav-link.active {
-    color: #ffffff;
-}
-
-/* Light blue ring around my headshot */
-#sideNav .img-profile {
-    border: 0.5rem solid #b9dcf7;
 }
 
 /* Social icon circles */
@@ -41,18 +47,14 @@ a:hover {
     background-color: #2a6db0;
 }
 
-/* Section headings in dark blue */
-.resume-section h1,
-.resume-section h2,
-.resume-section h3 {
-    color: #12355b;
+/* Wedding photos in the Event Work section.
+   The images are inline, so they sit side by side and wrap to the next line. */
+.event-gallery {
+    text-align: center;
 }
 
-/* Wedding photos in the Event Work section */
 .event-photo {
-    width: 100%;
-    height: 340px;
-    object-fit: cover;
-    border-radius: 0.75rem;
-    box-shadow: 0 4px 12px rgba(18, 53, 91, 0.2);
+    width: 30%;
+    margin: 6px;
+    border: 4px solid #d6e9f8;
 }

@@ -23,7 +23,7 @@
   </div>
 
   <!-- Intro section -->
-  <div class="section intro">
+  <div class="section">
     <img src="images/jerusalem-center-sign.jpg" alt="The sign for the BYU Jerusalem Center for Near Eastern Studies" class="photo-right">
     <h2>Why Jerusalem Changed Me</h2>
     <p>
@@ -43,7 +43,7 @@
   </div>
 
   <!-- Favorite places: unordered list inside an ordered list -->
-  <div class="section places" id="places">
+  <div class="section" id="places">
     <h2>My Top Places in Jerusalem</h2>
     <ol>
       <li>The BYU Jerusalem Center
@@ -82,72 +82,59 @@
   <!-- Photo gallery -->
   <div class="section gallery">
     <h2>Photos From My Semester</h2>
-    <div class="photo-grid">
-      <div class="photo-card">
-        <img src="images/jerusalem-center-friends.jpg" alt="Ashlyn and friends standing under the stone arches of the Jerusalem Center">
-        <p>My friends and me under the arches of the Jerusalem Center</p>
-      </div>
-      <div class="photo-card">
-        <img src="images/western-wall.jpg" alt="Ashlyn and friends at the Western Wall">
-        <p>A visit to the Western Wall</p>
-      </div>
-      <div class="photo-card">
-        <img src="images/garden-tomb.jpg" alt="The stone entrance of the Garden Tomb">
-        <p>The Garden Tomb</p>
-      </div>
-    </div>
+    <img src="images/jerusalem-center-friends.jpg" alt="Ashlyn and friends standing under the stone arches of the Jerusalem Center" class="gallery-photo">
+    <img src="images/western-wall.jpg" alt="Ashlyn and friends at the Western Wall" class="gallery-photo">
+    <img src="images/garden-tomb.jpg" alt="The stone entrance of the Garden Tomb" class="gallery-photo">
+    <p class="caption">From left: my friends and me under the arches of the Jerusalem Center, a visit to the Western Wall, and the Garden Tomb</p>
   </div>
 
   <!-- Brain corner: YouTube video and live Tableau graph -->
-  <div class="section brain" id="brain">
+  <div class="section" id="brain">
     <h2>A Little Brain Corner</h2>
     <p>
       When I am not thinking about Jerusalem, I am studying the brain. This video explains
       how neurons send messages using electricity, which is the same process you test when you play my
       <a href="webapp.html">Brain Lab game</a>.
     </p>
-    <div class="video-box">
-      <iframe src="https://www.youtube.com/embed/UZthGjcuTDs"
-        title="How your brain makes its own electricity"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen></iframe>
-    </div>
+    <iframe width="100%" height="450" src="https://www.youtube.com/embed/UZthGjcuTDs"
+      title="How your brain makes its own electricity"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen></iframe>
 
-    <h3 id="tableau">How Habits Affect Sleep</h3>
+    <h3>How Habits Affect Sleep</h3>
     <p>
       Sleep is one of the most important things for a healthy brain. This interactive dashboard compares
       how men and women sleep, how long it takes to fall into deep sleep, and which nights people sleep
       best. Hover over and click around to explore it.
     </p>
-    <div class="tableau-box">
-      <div class="tableauPlaceholder" id="sleepViz" style="position: relative">
-        <object class="tableauViz" style="display:none;">
-          <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
-          <param name="embed_code_version" value="3">
-          <param name="site_root" value="">
-          <param name="name" value="DashboardWeekDay4-SleepEfficiency/Dashboard1">
-          <param name="tabs" value="no">
-          <param name="toolbar" value="yes">
-          <param name="language" value="en-US">
-        </object>
-      </div>
-      <script type="text/javascript">
-        var divElement = document.getElementById("sleepViz");
-        var vizElement = divElement.getElementsByTagName("object")[0];
-        vizElement.style.width = "100%";
-        vizElement.style.height = "750px";
-        var scriptElement = document.createElement("script");
-        scriptElement.src = "https://public.tableau.com/javascripts/api/viz_v1.js";
-        vizElement.parentNode.insertBefore(scriptElement, vizElement);
-      </script>
+    <!-- Tableau Public embed code, copied from the Share button on the viz -->
+    <div class="tableauPlaceholder" id="sleepViz" style="position: relative">
+      <object class="tableauViz" style="display:none;">
+        <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+        <param name="embed_code_version" value="3">
+        <param name="site_root" value="">
+        <param name="name" value="DashboardWeekDay4-SleepEfficiency/Dashboard1">
+        <param name="tabs" value="no">
+        <param name="toolbar" value="yes">
+        <param name="language" value="en-US">
+      </object>
     </div>
+    <script type="text/javascript">
+      var divElement = document.getElementById("sleepViz");
+      var vizElement = divElement.getElementsByTagName("object")[0];
+      vizElement.style.width = "100%";
+      vizElement.style.height = "750px";
+      var scriptElement = document.createElement("script");
+      scriptElement.src = "https://public.tableau.com/javascripts/api/viz_v1.js";
+      vizElement.parentNode.insertBefore(scriptElement, vizElement);
+    </script>
   </div>
 
   <!-- Footer -->
   <div class="footer">
     <p>
-      <a href="../index.html">Back to my professional site</a> &bull;
-      <a href="webapp.html">Brain Lab game</a> &bull;
+      <a href="../index.html">Back to my professional site</a> |
+      <a href="webapp.html">Brain Lab game</a> |
       <a href="#places">Back to my favorite places</a>
     </p>
     <p>Made from scratch by Ashlyn Powell</p>

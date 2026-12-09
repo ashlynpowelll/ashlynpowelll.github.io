@@ -6,25 +6,22 @@ body {
   background-color: #d6e9f8;
   color: #1b2a41;
   font-family: Georgia, "Times New Roman", serif;
-  line-height: 1.6;
 }
 
 /* Headings */
-h1, h2 {
+h1, h2, h3 {
   font-family: "Trebuchet MS", Helvetica, sans-serif;
   color: #12355b;
-}
-
-h3 {
-  font-family: "Trebuchet MS", Helvetica, sans-serif;
-  color: #2a6db0;
-  margin-top: 30px;
-  scroll-margin-top: 70px;
 }
 
 h2 {
   border-bottom: 2px solid #7fb3e0;
   padding-bottom: 6px;
+}
+
+h3 {
+  color: #2a6db0;
+  margin-top: 30px;
 }
 
 /* Links */
@@ -34,18 +31,13 @@ a {
 }
 
 a:hover {
-  color: #7fb3e0;
+  color: #2a6db0;
 }
 
-/* Top navigation bar that stays at the top while scrolling */
+/* Navigation bar across the top */
 .topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
   background-color: #12355b;
-  padding: 12px 20px;
+  padding: 12px;
   text-align: center;
 }
 
@@ -60,15 +52,13 @@ a:hover {
   color: #b9dcf7;
 }
 
-/* Header banner */
+/* Header banner with my Western Wall photo as the background */
 .banner {
-  margin-top: 48px;
   padding: 70px 20px;
   text-align: center;
   background-color: #12355b;
-  background-image: linear-gradient(rgba(18, 53, 91, 0.6), rgba(18, 53, 91, 0.6)),
-                    url("images/jerusalem-banner.jpg");
-  background-size: cover;
+  background-image: url("images/jerusalem-banner.jpg");
+  background-repeat: no-repeat;
   background-position: center;
 }
 
@@ -82,100 +72,62 @@ a:hover {
   color: #b9dcf7;
   font-size: 20px;
   font-style: italic;
-  margin: 8px 0 0;
+  margin: 8px 0 0 0;
 }
 
-/* Content sections */
+/* White content boxes, centered with auto margins */
 .section {
-  max-width: 900px;
+  width: 80%;
   margin: 30px auto;
-  padding: 24px 30px;
+  padding: 20px 30px;
   background-color: #ffffff;
   border: 1px solid #c7dcef;
-  border-radius: 10px;
-  scroll-margin-top: 70px; /* keeps the fixed bar from covering a section when an anchor link jumps to it */
 }
 
-/* Clears the floated photo so the box wraps around it */
-.intro::after {
-  content: "";
-  display: block;
-  clear: both;
-}
-
+/* Photo that floats to the right of the intro text */
 .photo-right {
   float: right;
-  width: 40%;
+  width: 33%;
   margin: 0 0 12px 20px;
-  border-radius: 8px;
+  border: 4px solid #d6e9f8;
 }
 
 /* Favorite places list */
-.places ol li {
+ol li {
   font-weight: bold;
   color: #12355b;
   margin-top: 10px;
 }
 
-.places ul li {
+ul li {
   font-weight: normal;
   color: #1b2a41;
-  margin-top: 2px;
 }
 
-/* Photo gallery */
-.photo-grid {
+/* Photo gallery: images are inline, so they sit side by side */
+.gallery {
   text-align: center;
 }
 
-.photo-card {
-  display: inline-block;
-  vertical-align: top;
+.gallery-photo {
   width: 30%;
-  margin: 8px 1%;
+  margin: 8px;
+  border: 4px solid #d6e9f8;
 }
 
-.photo-card img {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-  border-radius: 8px;
-  display: block;
-}
-
-.photo-card p {
+.caption {
   font-size: 14px;
   font-style: italic;
-  margin: 6px 0 0;
 }
 
-/* Video that keeps a 16 by 9 shape */
-.video-box {
-  position: relative;
-  width: 100%;
-  padding-bottom: 56.25%;
-  height: 0;
-}
-
-.video-box iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  border-radius: 8px;
-}
-
-/* Tableau graph area */
-.tableau-box {
-  width: 100%;
-  min-height: 300px;
+/* YouTube video frame */
+iframe {
+  border: 4px solid #d6e9f8;
 }
 
 /* Footer */
 .footer {
-  background-color: #1b2a41;
+  background-color: #12355b;
   color: #d6e9f8;
   text-align: center;
   padding: 20px;
@@ -184,22 +136,4 @@ a:hover {
 
 .footer a {
   color: #b9dcf7;
-}
-
-/* Smaller screens */
-@media (max-width: 650px) {
-  .photo-right {
-    float: none;
-    display: block;
-    width: 100%;
-    margin: 0 0 12px 0;
-  }
-  .photo-card {
-    width: 100%;
-    margin: 8px 0;
-  }
-  .navlink {
-    display: inline-block;
-    margin: 4px 8px;
-  }
 }
